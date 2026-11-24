@@ -1,0 +1,9 @@
+{
+  "name": "raiz",
+  "version": "2.0.0",
+  "description": "Raiz: Claude puro numa sessão só, com roteamento para os especialistas certos e gate determinístico de build/teste. Sucessor único do Raiz 1.x e do Raiz+.",
+  "author": {
+    "name": "Alex",
+    "url": "https://github.com/AlexandreCamerini"
+  }
+}

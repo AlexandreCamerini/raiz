@@ -1,0 +1,20 @@
+{
+  "description": "raiz: injeta o roteamento no início da sessão e roda o gate de build/teste ao encerrar o turno",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/contexto.sh\"", "timeout": 10 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/gate.sh\"", "timeout": 900 }
+        ]
+      }
+    ]
+  }
+}

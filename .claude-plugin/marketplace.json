@@ -1,0 +1,14 @@
+{
+  "name": "raiz-local",
+  "owner": {
+    "name": "Alex"
+  },
+  "plugins": [
+    {
+      "name": "raiz",
+      "source": "./",
+      "description": "Raiz mínimo: Claude puro + roteamento para especialistas + gate de build/teste.",
+      "version": "2.0.0"
+    }
+  ]
+}
