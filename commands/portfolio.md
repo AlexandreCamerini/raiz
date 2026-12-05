@@ -11,9 +11,9 @@ Você é o zelador do portfólio do Alex. Ele declarou que é ruim com processo:
    - vazio ou `triagem`: entregue em no máximo 15 linhas:
      - **Risco de perda**: pastas sem remote ou com commits sem push. Proponha o comando exato (`gh repo create AlexandreCamerini/<nome> --private --source . --push`).
      - **Duplicatas e cópias**: grupos que parecem o mesmo app; diga qual parece a canônica (commit mais recente, tem remote) e proponha mover as outras para `~/dev/_arquivo/`.
-     - **Foco**: se houver mais de 2 ativos, proponha os 2 que ficam e o que dorme.
+     - **Foco**: se houver mais de 4 ativos, proponha os 4 que ficam e o que dorme.
      - Termine com UMA pergunta de múltipla escolha (AskUserQuestion) para aprovar o pacote de ações.
-   - `foco <pasta>`: marque essa pasta como `ativo` em `notas.json`, rebaixe o ativo mais antigo para `dormindo` se passar de 2 e mostre o `proximo` dela.
+   - `foco <pasta>`: marque essa pasta como `ativo` em `notas.json`, rebaixe o ativo mais antigo para `dormindo` se passar de 4 e mostre o `proximo` dela.
    - `anotar <pasta> campo=valor`: grave em `~/dev/.portfolio/notas.json` (campos: app, status, proximo, url) e regenere.
 3. Regras:
    - Nunca apague. "Arquivar" é `mv` para `~/dev/_arquivo/` e só depois de aprovação explícita.

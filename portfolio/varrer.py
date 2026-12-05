@@ -89,7 +89,6 @@ def classificar(itens, notas):
         i["alertas"] = al
         dias = i["dias"]
         auto = ("arquivo" if "cópia/backup/worktree" in al else
-                "ativo" if dias is not None and dias <= 14 else
                 "morno" if dias is not None and dias <= 60 else "dormindo")
         n = notas.get(i["pasta"], {})
         i["status"] = n.get("status", auto)
@@ -109,9 +108,9 @@ def markdown(itens, raizes):
          "anote em `.portfolio/notas.json` (app, status, próximo passo, url).", ""]
     cont = {s: sum(1 for i in itens if i["status"] == s) for s in ORDEM}
     L.append(" · ".join(f"**{s}** {n}" for s, n in cont.items() if n))
-    ativos = cont.get("ativo", 0) + cont.get("produção", 0) * 0
-    if cont.get("ativo", 0) > 2:
-        L += ["", f"> ⚠️ {cont['ativo']} projetos ativos. Limite combinado: 2. Escolha quais dormem."]
+    lim = int(os.environ.get("PORTFOLIO_LIMITE", "4"))
+    if cont.get("ativo", 0) > lim:
+        L += ["", f"> ⚠️ {cont['ativo']} projetos ativos. Limite combinado: {lim}. Escolha quais dormem."]
     risco = [i for i in itens if any(a.startswith("sem remote") or "sem push" in a for a in i["alertas"])
              and i["status"] not in ("arquivo", "arquivado")]
     if risco:
